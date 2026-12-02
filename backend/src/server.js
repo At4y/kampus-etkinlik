@@ -2,6 +2,12 @@ import "dotenv/config";
 import app from "./app.js";
 import { connectDatabase } from "./config/database.js";
 
+// Secret olmadan token imzalanamaz, yedek bir değer koymak yerine sunucuyu durduruyoruz
+if (!process.env.JWT_SECRET) {
+  console.error("JWT_SECRET tanımlı değil, sunucu başlatılamadı");
+  process.exit(1);
+}
+
 const PORT = process.env.PORT || 3000;
 
 try {
