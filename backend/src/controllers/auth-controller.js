@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { User } from "../models/user-model.js";
+import mongoose from "mongoose";
 
 // Hash'leme maliyeti: sayı büyüdükçe hash yavaşlar, parolayı tahmin etmek zorlaşır
 const SALT_ROUNDS = 10;
@@ -74,6 +75,24 @@ export async function login(req, res, next) {
     });
 
     res.json({ token, user });
+  } catch (err) {
+    next(err);
+  }
+}
+
+export async function me(req, res, next) {
+  try {
+    const { id } = req.user;
+    if (!mongoose.isValidObjectId(id)) {
+      return sendError(res, 401, "User not found");
+    }
+
+    const user = await User.findById(id);
+    if (!user) {
+      return sendError(res, 401, "User not found");
+    }
+
+    res.json(user);
   } catch (err) {
     next(err);
   }
