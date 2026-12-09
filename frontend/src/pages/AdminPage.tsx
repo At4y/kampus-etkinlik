@@ -61,7 +61,7 @@ function AdminPage() {
                 <td data-baslik="Kategori">{event.category}</td>
                 <td className="islemler">
                   {user && event.owner === user._id && (
-                    <>
+                    <div className="islem-butonlari">
                       <Link className="buton" to={`/admin/${event._id}/edit`}>
                         Düzenle
                       </Link>
@@ -72,7 +72,7 @@ function AdminPage() {
                       >
                         Sil
                       </button>
-                    </>
+                    </div>
                   )}
                 </td>
               </tr>

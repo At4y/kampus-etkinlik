@@ -250,7 +250,7 @@ figcaption {
 .tablo { width: 100%; border-collapse: collapse; margin-top: var(--bosluk-m); }
 .tablo th { background: var(--renk-ana); color: #fff; text-align: left; padding: 0.6rem; }
 .tablo td { padding: 0.6rem; border-bottom: 1px solid #ddd; }
-.islemler { display: flex; gap: var(--bosluk-s, 0.5rem); }
+.islem-butonlari { display: flex; gap: var(--bosluk-s, 0.5rem); }
 .buton-sil { background: var(--renk-hata, #c62828); }
 
 @media (max-width: 699px) {
@@ -273,3 +273,5 @@ figcaption {
 /* Form altı bağlantılar */
 .form-linkler { display: flex; flex-wrap: wrap; gap: var(--bosluk-m); }
 .form-linkler a { color: var(--renk-ana); }
+
+nav .kullanici-adi { color: #fff; font-weight: 700; }
