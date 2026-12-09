@@ -17,7 +17,7 @@ function EventList({
   return (
     <div className="kart-grid">
       {events.map((event) => (
-        <EventCard key={event.id} event={event} />
+        <EventCard key={event._id} event={event} />
       ))}
     </div>
   );

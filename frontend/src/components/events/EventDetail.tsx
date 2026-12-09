@@ -39,7 +39,7 @@ function EventDetail({ event }: EventDetailProps) {
             <Link to="/events" className="buton buton-ikincil">
                 ← Listeye dön
             </Link>
-            <Link to={`/admin/${event.id}/edit`} className="buton">
+            <Link to={`/admin/${event._id}/edit`} className="buton">
                 Bu etkinliği güncelle
             </Link>
         </article>

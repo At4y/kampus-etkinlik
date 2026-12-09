@@ -18,7 +18,7 @@ function EditEventPage() {
         initialData={{ ...event, capacity: String(event.capacity) }}
         submitText="Güncelle"
         onSubmit={(data) => {
-          updateEvent(event.id, data);
+          updateEvent(event._id, data);
           navigate("/admin");
         }}
       />

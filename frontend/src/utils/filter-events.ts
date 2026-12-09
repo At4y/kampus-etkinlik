@@ -24,7 +24,7 @@ export function findEventById(
   list: CampusEvent[],
   id: string
 ): CampusEvent | undefined {
-  return list.find((e) => e.id === id);
+  return list.find((e) => e._id === id);
 }
 
 export function filterEvents(
