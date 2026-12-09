@@ -7,6 +7,10 @@ if (!process.env.JWT_SECRET) {
   console.error("JWT_SECRET tanımlı değil, sunucu başlatılamadı");
   process.exit(1);
 }
+if (!process.env.CORS_ORIGIN) {
+  console.error("CORS_ORIGIN tanımlı değil, sunucu başlatılamadı");
+  process.exit(1);
+}
 
 const PORT = process.env.PORT || 3000;
 
