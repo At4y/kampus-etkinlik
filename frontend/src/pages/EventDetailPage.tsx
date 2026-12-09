@@ -1,15 +1,53 @@
-import { useParams } from "react-router-dom";
-import { useEvents } from "../context/EventsContext";
-import { findEventById } from "../utils/filter-events";
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import type { CampusEvent } from "../types/campus-event";
+import { getErrorMessage } from "../api/client";
+import { getEventById } from "../api/event-service";
 import EventDetail from "../components/events/EventDetail";
-import NotFoundPage from "./NotFoundPage";
 
 function EventDetailPage() {
   const { id } = useParams();
-  const { events } = useEvents();
-  const event = findEventById(events, id ?? "");
+  const [event, setEvent] = useState<CampusEvent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  if (!event) return <NotFoundPage />;
+  // Adresteki id değişince etkinlik yeniden istenir
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    setError("");
+    setEvent(null);
+
+    getEventById(id ?? "")
+      .then((data) => {
+        if (!cancelled) setEvent(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(getErrorMessage(err));
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [id]);
+
+  if (loading) return <p className="sonuc">Yükleniyor…</p>;
+
+  if (error || !event) {
+    return (
+      <>
+        <p className="hata" role="alert">
+          {error || "Kayıt bulunamadı."}
+        </p>
+        <Link to="/events" className="buton buton-ikincil">
+          ← Listeye dön
+        </Link>
+      </>
+    );
+  }
 
   return <EventDetail event={event} />;
 }
