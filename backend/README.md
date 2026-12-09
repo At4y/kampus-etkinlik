@@ -12,8 +12,17 @@ Express ve Mongoose ile yazılmış, etkinlikleri JSON olarak veren REST API. Ve
 
 Windows PowerShell'de `cp` yerine `Copy-Item .env.example .env` kullanılabilir.
 `.env` içindeki `MONGODB_URI` değerini kendi veritabanı adresinle değiştir (yerel MongoDB ya da Atlas). `JWT_SECRET` için uzun ve rastgele bir değer yaz. `.env` dosyası git'e girmez, gerçek adres ve gizli anahtar repoda bulunmaz.
-`JWT_SECRET` tanımlı değilse sunucu açılmaz.
+`JWT_SECRET` ya da `CORS_ORIGIN` tanımlı değilse sunucu açılmaz.
 Sunucu varsayılan olarak `http://localhost:3000` adresinde açılır.
+
+Frontend ayrı bir klasörde çalışır:
+
+    cd frontend
+    npm install
+    cp .env.example .env
+    npm run dev
+
+Frontend'in `.env` dosyasındaki `VITE_API_BASE_URL` backend'in adresidir (`http://localhost:3000`). İki sunucu da aynı anda açık olmalıdır. Backend'deki `CORS_ORIGIN` değeri frontend'in adresiyle (`http://localhost:5173`) harfi harfine aynı olmalıdır.
 
 ## Komutlar
 
@@ -33,6 +42,7 @@ Seed'in oluşturduğu kullanıcının şifresi rastgele üretilir ve hiçbir yer
 | MONGODB_URI | MongoDB bağlantı adresi (sonunda veritabanı adı `kampus`) | yok, zorunlu |
 | JWT_SECRET | Token'ları imzalamak için kullanılan gizli anahtar | yok, zorunlu |
 | JWT_EXPIRES_IN | Token'ın geçerlilik süresi | 1h |
+| CORS_ORIGIN | İstek atmasına izin verilen frontend adresi, sonunda `/` olmaz (örnek: `http://localhost:5173`) | yok, zorunlu |
 
 ## Veri modeli
 
@@ -104,6 +114,10 @@ Geçersiz biçimli ya da olmayan `:id` değerleri her yerde 404 döner.
 - Güncelleme ve silmede önce etkinliğin var olup olmadığına bakılır (yoksa 404), sonra sahibinin token sahibi olup olmadığına bakılır (değilse 403).
 - Token yoksa, bozuksa ya da süresi dolmuşsa 401 döner. Token geçerli ama etkinlik başkasınınsa 403 döner.
 - `owner` sonradan değiştirilemez.
+
+## CORS
+
+Backend yalnızca `CORS_ORIGIN` ile belirtilen adresten gelen tarayıcı isteklerine izin verir. Adres protokol, alan adı ve portuyla birebir eşleşmelidir (`localhost` ile `127.0.0.1` farklı adreslerdir).
 
 ## Sorgu parametreleri
 
